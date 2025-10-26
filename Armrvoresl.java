@@ -25,14 +25,14 @@ public class Armrvoresl extends LinearOpMode {
        if (gamepad1.right_bumper) {
             right_servo.setPosition(1);
             left_servo.setPosition(0);
-             telemetry.addData("Servos", "Moving out");
+             telemetry.addData("Servos", "Extendiendose");//extending the barrier pushing mechanism
         } 
     }
 
    public void accelerate(){
        if(gamepad1.left_bumper){
             accelerator.setPower(1);
-             telemetry.addData("acelerando", "velocidad max"); telemetry.update();         
+             telemetry.addData("acelerando", "velocidad max:"); telemetry.update(); //this activates the accelerator module      
             }else{
            accelerator.setPower(0);
         }
@@ -46,14 +46,14 @@ public class Armrvoresl extends LinearOpMode {
         back_leftmotor.setPower(left_power); 
          telemetry.addData("velocidad de izquierda", left_power); 
         telemetry.addData("velocidad de derecha", right_power); 
-        telemetry.update(); 
+        telemetry.update();  //tank configuration for better precision 
         
     }
     
     public void reversebarrier(){
          if(gamepad1.x || gamepad1.y){
             left_servo.setPosition(0.6);
-            right_servo.setPosition(0);
+            right_servo.setPosition(0);   //both barrier arms set to 60 degreees (its orginal position)
              telemetry.addData("revirtiendo el barrier pusher", "revirtiendo"); telemetry.update();
         }
     }
@@ -61,8 +61,8 @@ public class Armrvoresl extends LinearOpMode {
         if(gamepad1.left_trigger>0.1){
             climber_motor.setPower(gamepad1.left_trigger);
             climber_motor2.setPower(gamepad1.left_trigger);
-            telemetry.addData("climbing", gamepad1.left_trigger);
-            telemetry.update(); 
+            telemetry.addData("climber activado", gamepad1.left_trigger);
+            telemetry.update();  //climber speed based proportional to trigger pushing
         }else{
            climber_motor.setPower(0);
        }
@@ -71,7 +71,7 @@ public class Armrvoresl extends LinearOpMode {
     public void intake(){
         if(gamepad1.right_trigger>0.1){
             intake_motor.setPower(gamepad1.right_trigger);
-            telemetry.addData("intake, velocidad:", gamepad1.right_trigger); telemetry.update(); 
+            telemetry.addData("intake, velocidad:", gamepad1.right_trigger); telemetry.update(); //intake speed proportional to trigger pushing
         }else{
             intake_motor.setPower(0);
        }
@@ -80,7 +80,7 @@ public class Armrvoresl extends LinearOpMode {
     public void reverseclimb(){
          if(gamepad1.a || gamepad1.b){
              climber_motor.setPower(-1);
-             telemetry.addData("desenrollando el rope", "velocidad max"); telemetry.update();
+             telemetry.addData("desenrollando el rope", "velocidad max"); telemetry.update(); //reserse climbin at maximum speed 
         }else{
              climber_motor.setPower(0);
          }
@@ -103,7 +103,7 @@ public class Armrvoresl extends LinearOpMode {
 //         // Wait for the game to start (driver presses PLAY)
         waitForStart();
         left_servo.setPosition(0.6);
-        right_servo.setPosition(0);
+        right_servo.setPosition(0); //position the servos to its original state
         
 //         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
@@ -114,10 +114,11 @@ public class Armrvoresl extends LinearOpMode {
             reversebarrier();
             climb();
             reverseclimb();
-         
+           //functions constantly check driver input
             telemetry.addData("Status", "Running");
             telemetry.update();
 
         }
    }
 }
+
